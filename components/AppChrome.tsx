@@ -11,6 +11,7 @@ import { clubCssVars } from "@/lib/clubTheme";
 import { useMyTeam } from "@/lib/useMyTeam";
 import { getOrCreateNotifyUserId } from "@/lib/webPushClient";
 import { CASTER_STYLE_STORAGE_KEY } from "@/lib/notifications/casterStyle";
+import { captureFirstUtmFromUrl } from "@/lib/attributionClient";
 
 /** 응원팀이 바뀌면 --club-* 를 다시 깐다 (첫 페인트 값은 layout 의 부트 스크립트가 넣는다) */
 function useClubVars(teamId: string) {
@@ -49,6 +50,12 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
   useClubVars(team.id);
   usePushOpenBeacon(pathname);
   const isAdminRoute = pathname?.startsWith("/admin") ?? false;
+
+  // 첫 방문 UTM 저장 (어드민 제외 — /download 포함 모든 진입 경로에서 최초 1회 기록)
+  useEffect(() => {
+    if (isAdminRoute) return;
+    captureFirstUtmFromUrl();
+  }, [isAdminRoute, pathname]);
   const isDocumentRoute =
     pathname === "/privacy" ||
     pathname?.startsWith("/privacy/") ||

@@ -21,6 +21,7 @@ import {
   casterStyleSample,
   type CasterStyle,
 } from "@/lib/notifications/casterStyle";
+import { reportAttributionStage } from "@/lib/attributionClient";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -177,6 +178,7 @@ export default function OnboardingFlow({ onComplete }: Props) {
       // 네이티브 앱: PWA 설치 안내 불필요, 웹 푸시 대신 FCM 사용 (OnboardingGate에서 등록)
       if (isNativeApp || isPreviewDeployment()) {
         localStorage.setItem(ONBOARDING_DONE_KEY, "1");
+        reportAttributionStage("onboarded", selectedTeamId);
         onComplete();
         return;
       }
@@ -224,6 +226,7 @@ export default function OnboardingFlow({ onComplete }: Props) {
       await persistSubscription(sub, DEFAULT_TOPICS, uid);
       localStorage.setItem(NOTIF_PREFS_STORAGE_KEY, JSON.stringify(DEFAULT_TOPICS));
       localStorage.setItem(ONBOARDING_DONE_KEY, "1");
+      reportAttributionStage("onboarded", selectedTeamId);
       onComplete();
     } catch (error) {
       console.error("[onboarding] push setup failed", error);

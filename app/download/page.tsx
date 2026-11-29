@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import AndroidWaitlistForm from "@/components/download/AndroidWaitlistForm";
+import AppStoreTrackLink from "@/components/download/AppStoreTrackLink";
 
 const displaySerif = Cormorant_Garamond({
   subsets: ["latin"],
@@ -95,7 +96,7 @@ function AppleIcon({ className }: { className?: string }) {
 
 function AppStoreButton({ size = "md" }: { size?: "md" | "lg" }) {
   return (
-    <a
+    <AppStoreTrackLink
       href={APP_STORE_URL}
       className={`inline-flex items-center gap-3 rounded-2xl bg-white text-black transition hover:bg-white/90 active:scale-[0.98] ${
         size === "lg" ? "px-6 py-4" : "px-5 py-3"
@@ -106,7 +107,7 @@ function AppStoreButton({ size = "md" }: { size?: "md" | "lg" }) {
         <span className="text-[11px] font-medium text-black/60">Download on the</span>
         <span className={`${size === "lg" ? "text-xl" : "text-lg"} font-semibold tracking-tight`}>App Store</span>
       </span>
-    </a>
+    </AppStoreTrackLink>
   );
 }
 
@@ -182,12 +183,12 @@ export default async function DownloadPage({
             <span className={`${displaySerif.className} text-2xl tracking-[0.18em]`}>GROUND</span>
           </div>
           {isDesktop ? (
-            <a
+            <AppStoreTrackLink
               href={APP_STORE_URL}
               className="hidden rounded-full border border-white/15 px-4 py-2 text-sm text-white/80 transition hover:bg-white/10 sm:inline-block"
             >
               App Store에서 보기
-            </a>
+            </AppStoreTrackLink>
           ) : null}
         </header>
 
@@ -217,9 +218,9 @@ export default async function DownloadPage({
                     바로 앱스토어 설치 화면으로 이동해요.
                   </p>
                   <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-                    <a href={APP_STORE_URL} className="font-semibold text-white underline-offset-4 hover:underline">
+                    <AppStoreTrackLink href={APP_STORE_URL} className="font-semibold text-white underline-offset-4 hover:underline">
                       App Store 링크로 열기 →
-                    </a>
+                    </AppStoreTrackLink>
                   </div>
                   <div className="mt-3">
                     <AndroidWaitlistForm placement="hero_desktop" />

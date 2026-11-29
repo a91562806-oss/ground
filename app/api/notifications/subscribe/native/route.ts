@@ -5,6 +5,7 @@ import { ensureNotifyUser, resolveNotifyUserId } from "@/lib/notifyIdentity";
 import { resolveServerAppEnv } from "@/lib/appEnv";
 import { sendWelcomeIfFirst } from "@/lib/notifications/welcome";
 import { casterStyleFromTopics, resolveStoredCasterStyle } from "@/lib/notifications/casterStyle";
+import { markAttributionPushEnabled } from "@/lib/attribution";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -120,6 +121,8 @@ export async function POST(req: Request) {
       lastSeenAt: new Date(),
     },
   });
+
+  void markAttributionPushEnabled(userId, body.favoriteTeam ?? null).catch(() => undefined);
 
   if (isNewToken) {
     const favoriteTeam = body.favoriteTeam ?? null;

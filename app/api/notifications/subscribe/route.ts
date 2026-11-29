@@ -4,6 +4,7 @@ import { ensureNotifyUser, resolveNotifyUserId } from "@/lib/notifyIdentity";
 import { getVapidPublicKey } from "@/lib/webPushServer";
 import { resolveServerAppEnv } from "@/lib/appEnv";
 import { resolveStoredCasterStyle } from "@/lib/notifications/casterStyle";
+import { markAttributionPushEnabled } from "@/lib/attribution";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -124,6 +125,8 @@ export async function POST(req: Request) {
       lastSeenAt: new Date(),
     },
   });
+
+  void markAttributionPushEnabled(userId, body.favoriteTeam ?? null).catch(() => undefined);
 
   return NextResponse.json({
     ok: true,

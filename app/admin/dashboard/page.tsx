@@ -6,6 +6,7 @@ import type { LiveScoreGame } from "@/lib/score/types";
 import { findTeam, TEAMS } from "@/lib/teams";
 import PushSenderForm from "./PushSenderForm";
 import PushEffectSection from "./PushEffectSection";
+import AttributionSection from "./AttributionSection";
 import DashboardLogin from "./DashboardLogin";
 import { isDashboardAuthenticated, isDashboardPasswordConfigured } from "@/lib/adminDashboardAuth";
 import MarketingPushStats from "./MarketingPushStats";
@@ -826,6 +827,10 @@ export default async function AdminDashboardPage({ searchParams }: Props) {
             teams={TEAMS.map((t) => ({ id: t.id, name: t.name, short: t.short }))}
             testDevices={pushTestDevices}
           />
+        </div>
+
+        <div className="mt-8">
+          <AttributionSection />
         </div>
 
         <div className="mt-8">
